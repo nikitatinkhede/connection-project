@@ -24,3 +24,38 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.flip-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  perspective: 2600px;
+  overflow: hidden;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 60px rgba(15, 23, 42, 0.12);
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
